@@ -7,11 +7,16 @@ import android.view.MenuItem;
 import android.widget.*;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import android.content.ContentValues;
+import android.view.View;
+import java.time.LocalDate;
 
 public class DetalheActivity extends AppCompatActivity {
 
     private DatabaseHelper db;
     private int id;
+    private int idRevisao;
+    private String descricaoRevisao;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +36,14 @@ public class DetalheActivity extends AppCompatActivity {
             intent.putExtra("id", id);
             startActivity(intent);
         });
+
+        findViewById(R.id.concluirRevisao).setOnClickListener(v ->
+                new AlertDialog.Builder(this)
+                        .setTitle("Concluir revisão?")
+                        .setMessage(descricaoRevisao)
+                        .setNegativeButton("Cancelar", null)
+                        .setPositiveButton("Concluir", (janela, botao) -> concluirRevisao())
+                        .show());
 
         findViewById(R.id.historico).setOnClickListener(v -> {
             Intent intent = new Intent(this, HistoricoActivity.class);
@@ -78,16 +91,43 @@ public class DetalheActivity extends AppCompatActivity {
         }
 
         // A primeira revisão por fazer, se existir
+        View botaoConcluir = findViewById(R.id.concluirRevisao);
+        botaoConcluir.setVisibility(View.GONE);
+
         try (Cursor c = db.listarRevisoes(id)) {
             if (c.moveToFirst()) {
-                texto += "\n\nPróxima revisão: "
-                        + c.getString(c.getColumnIndexOrThrow("descricao"))
+                idRevisao = c.getInt(c.getColumnIndexOrThrow("id"));
+                descricaoRevisao = c.getString(c.getColumnIndexOrThrow("descricao"));
+                texto += "\n\nPróxima revisão: " + descricaoRevisao
                         + " (" + c.getString(c.getColumnIndexOrThrow("data_prevista")) + ")";
+
+                if (!c.isNull(c.getColumnIndexOrThrow("km_previstos")))
+                    texto += "\nPrevista aos "
+                            + c.getInt(c.getColumnIndexOrThrow("km_previstos")) + " km";
+
+                botaoConcluir.setVisibility(View.VISIBLE);
             }
         }
 
         TextView dados = findViewById(R.id.dados);
         dados.setText(texto);
+    }
+
+    private void concluirRevisao() {
+        ContentValues revisao = new ContentValues();
+        revisao.put("concluida", 1);
+        db.alterar("revisao", idRevisao, revisao);
+
+        // Passa a revisão para o histórico
+        ContentValues registo = new ContentValues();
+        registo.put("id_veiculo", id);
+        registo.put("tipo", "manutencao");
+        registo.put("titulo", descricaoRevisao);
+        registo.put("data_hora", LocalDate.now().toString());
+        db.inserir("registo", registo);
+
+        Toast.makeText(this, "Revisão concluída", Toast.LENGTH_SHORT).show();
+        onResume(); // atualiza o ecrã
     }
 
     @Override
@@ -99,3 +139,4 @@ public class DetalheActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 }
+

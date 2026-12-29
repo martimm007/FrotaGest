@@ -41,5 +41,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Eliminar veículo" />
+
+
+        <Button
+            android:id="@+id/concluirRevisao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Concluir próxima revisão"
+            android:visibility="gone" />
     </LinearLayout>
 </ScrollView>
