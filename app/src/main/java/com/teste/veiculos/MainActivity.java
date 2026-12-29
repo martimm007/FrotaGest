@@ -84,9 +84,8 @@ public class MainActivity extends AppCompatActivity {
                                 + c.getString(c.getColumnIndexOrThrow("estado"))));
             }
         }
-        // Provisório: tocar abre a edição, depois passa a abrir os detalhes
         lista.setAdapter(new LinhaAdapter(linhas, id -> {
-            Intent intent = new Intent(this, FormularioActivity.class);
+            Intent intent = new Intent(this, DetalheActivity.class);
             intent.putExtra("id", id);
             startActivity(intent);
         }));

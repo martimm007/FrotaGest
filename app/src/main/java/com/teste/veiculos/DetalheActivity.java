@@ -1,24 +1,77 @@
 package com.teste.veiculos;
 
+import android.content.Intent;
+import android.database.Cursor;
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
+import android.widget.*;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class DetalheActivity extends AppCompatActivity {
+
+    private DatabaseHelper db;
+    private int id;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_detalhe);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+        setTitle("Detalhes do veículo");
+
+        db = new DatabaseHelper(this);
+        id = getIntent().getIntExtra("id", -1); // id enviado pela lista
+
+        // Provisório, até criarmos o histórico
+        findViewById(R.id.historico).setOnClickListener(v ->
+                Toast.makeText(this, "Em construção", Toast.LENGTH_SHORT).show());
+
+        findViewById(R.id.editar).setOnClickListener(v -> {
+            Intent intent = new Intent(this, FormularioActivity.class);
+            intent.putExtra("id", id);
+            startActivity(intent);
         });
+
+        // Pede confirmação antes de eliminar
+        findViewById(R.id.eliminar).setOnClickListener(v ->
+                new AlertDialog.Builder(this)
+                        .setTitle("Eliminar veículo?")
+                        .setMessage("O veículo e o histórico serão eliminados.")
+                        .setNegativeButton("Cancelar", null)
+                        .setPositiveButton("Eliminar", (janela, botao) -> {
+                            db.eliminar("veiculo", id);
+                            Toast.makeText(this, "Veículo eliminado", Toast.LENGTH_SHORT).show();
+                            finish();
+                        })
+                        .show());
+    }
+
+    // Corre também quando se volta da edição, por isso os dados ficam atualizados
+    @Override
+    protected void onResume() {
+        super.onResume();
+        String texto = "";
+
+        try (Cursor c = db.obterVeiculo(id)) {
+            if (c.moveToFirst()) {
+                texto = "Matrícula: " + c.getString(c.getColumnIndexOrThrow("matricula"))
+                        + "\nMarca: " + c.getString(c.getColumnIndexOrThrow("marca"))
+                        + "\nModelo: " + c.getString(c.getColumnIndexOrThrow("modelo"))
+                        + "\nAno: " + c.getInt(c.getColumnIndexOrThrow("ano"))
+                        + "\nQuilómetros: " + c.getInt(c.getColumnIndexOrThrow("km"))
+                        + "\nEstado: " + c.getString(c.getColumnIndexOrThrow("estado"));
+            }
+        }
+
+        // A primeira revisão por fazer, se existir
+        try (Cursor c = db.listarRevisoes(id)) {
+            if (c.moveToFirst()) {
+                texto += "\n\nPróxima revisão: "
+                        + c.getString(c.getColumnIndexOrThrow("descricao"))
+                        + " (" + c.getString(c.getColumnIndexOrThrow("data_prevista")) + ")";
+            }
+        }
+
+        TextView dados = findViewById(R.id.dados);
+        dados.setText(texto);
     }
 }
