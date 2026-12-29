@@ -9,6 +9,7 @@ import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.*;
 import java.util.*;
+import android.content.Intent;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -39,19 +40,29 @@ public class MainActivity extends AppCompatActivity {
                 android.R.layout.simple_spinner_dropdown_item, estados));
 
         filtro.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            public void onItemSelected(AdapterView<?> p, View v, int pos, long id) { atualizar(); }
-            public void onNothingSelected(AdapterView<?> p) { }
+            public void onItemSelected(AdapterView<?> p, View v, int pos, long id) {
+                atualizar();
+            }
+
+            public void onNothingSelected(AdapterView<?> p) {
+            }
         });
 
         pesquisa.addTextChangedListener(new TextWatcher() {
-            public void beforeTextChanged(CharSequence s, int a, int c, int d) { }
-            public void onTextChanged(CharSequence s, int a, int c, int d) { atualizar(); }
-            public void afterTextChanged(Editable e) { }
+            public void beforeTextChanged(CharSequence s, int a, int c, int d) {
+            }
+
+            public void onTextChanged(CharSequence s, int a, int c, int d) {
+                atualizar();
+            }
+
+            public void afterTextChanged(Editable e) {
+            }
         });
 
         // Provisório, até criarmos o formulário
         findViewById(R.id.novo).setOnClickListener(v ->
-                Toast.makeText(this, "Em construção", Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, FormularioActivity.class)));
     }
 
     @Override
@@ -73,8 +84,11 @@ public class MainActivity extends AppCompatActivity {
                                 + c.getString(c.getColumnIndexOrThrow("estado"))));
             }
         }
-        // Provisório, até criarmos o ecrã de detalhe
-        lista.setAdapter(new LinhaAdapter(linhas, id ->
-                Toast.makeText(this, "Veículo " + id, Toast.LENGTH_SHORT).show()));
+        // Provisório: tocar abre a edição, depois passa a abrir os detalhes
+        lista.setAdapter(new LinhaAdapter(linhas, id -> {
+            Intent intent = new Intent(this, FormularioActivity.class);
+            intent.putExtra("id", id);
+            startActivity(intent);
+        }));
     }
     }
