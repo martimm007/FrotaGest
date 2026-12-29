@@ -59,8 +59,6 @@ public class MainActivity extends AppCompatActivity {
             public void afterTextChanged(Editable e) {
             }
         });
-
-        // Provisório, até criarmos o formulário
         findViewById(R.id.novo).setOnClickListener(v ->
                 startActivity(new Intent(this, FormularioActivity.class)));
     }

@@ -5,9 +5,10 @@
     android:orientation="vertical"
     android:padding="16dp"
     android:fitsSystemWindows="true">
+
     <EditText
         android:id="@+id/pesquisa"
-        android:layout_width="386dp"
+        android:layout_width="389dp"
         android:layout_height="51dp"
         android:hint="Pesquisar matrícula, marca ou modelo"
         android:inputType="text" />
@@ -15,11 +16,13 @@
         android:id="@+id/filtro"
         android:layout_width="match_parent"
         android:layout_height="48dp" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/lista"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="407dp"
         android:layout_weight="1" />
+
     <Button
         android:id="@+id/novo"
         android:layout_width="match_parent"
