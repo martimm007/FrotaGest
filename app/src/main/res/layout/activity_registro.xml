@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <Spinner android:id="@+id/tipo"
+            android:layout_width="match_parent" android:layout_height="48dp" />
+
+        <EditText android:id="@+id/titulo"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Descrição" android:inputType="textCapSentences" />
+
+        <EditText android:id="@+id/data"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Data (AAAA-MM-DD)" android:inputType="date" />
+
+        <EditText android:id="@+id/kmRegisto"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Quilometragem (opcional)" android:inputType="number"
+            android:maxLength="7" />
+
+        <LinearLayout android:id="@+id/grupoManutencao"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <EditText android:id="@+id/custo"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Custo em € (opcional)" android:inputType="numberDecimal" />
+
+            <EditText android:id="@+id/local"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Oficina (opcional)" android:inputType="textCapWords" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/grupoUtilizacao"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <EditText android:id="@+id/origem"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Origem" android:inputType="textCapWords" />
+
+            <EditText android:id="@+id/destino"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Destino" android:inputType="textCapWords" />
+
+            <EditText android:id="@+id/distancia"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Distância em km (opcional)" android:inputType="number"
+                android:maxLength="6" />
+        </LinearLayout>
+
+        <Button android:id="@+id/guardarRegisto"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Guardar" />
+    </LinearLayout>
+</ScrollView>
