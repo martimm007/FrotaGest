@@ -38,4 +38,14 @@
         android:textSize="20sp"
         tools:layout_editor_absoluteX="56dp"
         tools:layout_editor_absoluteY="37dp" />
+
+    <TextView
+        android:id="@+id/textView4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-condensed"
+        android:text="Total de Veiculos"
+        android:textSize="15sp"
+        tools:layout_editor_absoluteX="63dp"
+        tools:layout_editor_absoluteY="188dp" />
 </androidx.constraintlayout.widget.ConstraintLayout>
