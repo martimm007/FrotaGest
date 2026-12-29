@@ -2,15 +2,20 @@ package com.teste.veiculos;
 
 import android.os.Bundle;
 
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import android.database.Cursor;
-import android.widget.Toast;
+import android.text.*;
+import android.view.View;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.*;
+import java.util.*;
 
 public class MainActivity extends AppCompatActivity {
+
+    private DatabaseHelper db;
+    private EditText pesquisa;
+    private Spinner filtro;
+    private RecyclerView lista;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,12 +28,55 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        setContentView(R.layout.activity_main);
+        // Filtro: a posição é igual ao id do estado (0 = todos)
+        List<String> estados = new ArrayList<>();
+        estados.add("Todos");
+        try (Cursor c = db.listarNomes("estado")) {
+            while (c.moveToNext())
+                estados.add(c.getString(c.getColumnIndexOrThrow("nome")));
+        }
+        filtro.setAdapter(new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_dropdown_item, estados));
 
-        DatabaseHelper db = new DatabaseHelper(this);
-        Cursor c = db.listarVeiculos("", 0);
-        Toast.makeText(this, "Veículos: " + c.getCount(), Toast.LENGTH_LONG).show();
-        c.close();
+        filtro.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            public void onItemSelected(AdapterView<?> p, View v, int pos, long id) { atualizar(); }
+            public void onNothingSelected(AdapterView<?> p) { }
+        });
+
+        pesquisa.addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int c, int d) { }
+            public void onTextChanged(CharSequence s, int a, int c, int d) { atualizar(); }
+            public void afterTextChanged(Editable e) { }
+        });
+
+        // Provisório, até criarmos o formulário
+        findViewById(R.id.novo).setOnClickListener(v ->
+                Toast.makeText(this, "Em construção", Toast.LENGTH_SHORT).show());
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        atualizar();
+    }
+
+    private void atualizar() {
+        List<ItemLista> linhas = new ArrayList<>();
+        try (Cursor c = db.listarVeiculos(pesquisa.getText().toString(),
+                filtro.getSelectedItemPosition())) {
+            while (c.moveToNext()) {
+                linhas.add(new ItemLista(
+                        c.getInt(c.getColumnIndexOrThrow("id")),
+                        c.getString(c.getColumnIndexOrThrow("matricula")),
+                        c.getString(c.getColumnIndexOrThrow("marca")) + " "
+                                + c.getString(c.getColumnIndexOrThrow("modelo")) + " - "
+                                + c.getString(c.getColumnIndexOrThrow("estado"))));
+            }
+        }
+        // Provisório, até criarmos o ecrã de detalhe
+        lista.setAdapter(new LinhaAdapter(linhas, id ->
+                Toast.makeText(this, "Veículo " + id, Toast.LENGTH_SHORT).show()));
+    }
     }
 
 
