@@ -19,14 +19,14 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        db = new DatabaseHelper(this);
+        pesquisa = findViewById(R.id.pesquisa);
+        filtro = findViewById(R.id.filtro);
+        lista = findViewById(R.id.lista);
+        lista.setLayoutManager(new LinearLayoutManager(this));
 
         // Filtro: a posição é igual ao id do estado (0 = todos)
         List<String> estados = new ArrayList<>();
@@ -78,6 +78,3 @@ public class MainActivity extends AppCompatActivity {
                 Toast.makeText(this, "Veículo " + id, Toast.LENGTH_SHORT).show()));
     }
     }
-
-
-}
