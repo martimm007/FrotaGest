@@ -2,6 +2,7 @@ package com.teste.veiculos;
 
 import android.content.ContentValues;
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,6 +15,10 @@ public class RegistoActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_registro);
         setTitle("Novo registo");
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
 
         DatabaseHelper db = new DatabaseHelper(this);
         int idVeiculo = getIntent().getIntExtra("id", -1);
@@ -112,5 +117,14 @@ public class RegistoActivity extends AppCompatActivity {
             Toast.makeText(this, "Registo guardado", Toast.LENGTH_SHORT).show();
             finish();
         });
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }

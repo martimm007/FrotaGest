@@ -35,6 +35,9 @@
             android:name=".HistoricoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".RegistoActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

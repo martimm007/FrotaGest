@@ -3,6 +3,7 @@ package com.teste.veiculos;
 import android.content.Intent;
 import android.database.Cursor;
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.*;
 import androidx.appcompat.app.AlertDialog;
@@ -22,6 +23,10 @@ public class HistoricoActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_historico);
         setTitle("Histórico");
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
 
         db = new DatabaseHelper(this);
         idVeiculo = getIntent().getIntExtra("id", -1);
@@ -88,5 +93,14 @@ public class HistoricoActivity extends AppCompatActivity {
                             atualizar();
                         })
                         .show()));
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }

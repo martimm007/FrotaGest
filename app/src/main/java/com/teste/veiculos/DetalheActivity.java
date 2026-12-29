@@ -3,6 +3,7 @@ package com.teste.veiculos;
 import android.content.Intent;
 import android.database.Cursor;
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.widget.*;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,6 +18,10 @@ public class DetalheActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detalhe);
         setTitle("Detalhes do veículo");
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
 
         db = new DatabaseHelper(this);
         id = getIntent().getIntExtra("id", -1); // id enviado pela lista
@@ -75,5 +80,14 @@ public class DetalheActivity extends AppCompatActivity {
 
         TextView dados = findViewById(R.id.dados);
         dados.setText(texto);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }
