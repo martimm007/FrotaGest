@@ -21,9 +21,11 @@ public class DetalheActivity extends AppCompatActivity {
         db = new DatabaseHelper(this);
         id = getIntent().getIntExtra("id", -1); // id enviado pela lista
 
-        // Provisório, até criarmos o histórico
-        findViewById(R.id.historico).setOnClickListener(v ->
-                Toast.makeText(this, "Em construção", Toast.LENGTH_SHORT).show());
+        findViewById(R.id.historico).setOnClickListener(v -> {
+            Intent intent = new Intent(this, HistoricoActivity.class);
+            intent.putExtra("id", id);
+            startActivity(intent);
+        });
 
         findViewById(R.id.editar).setOnClickListener(v -> {
             Intent intent = new Intent(this, FormularioActivity.class);
