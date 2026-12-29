@@ -26,6 +26,12 @@ public class DetalheActivity extends AppCompatActivity {
         db = new DatabaseHelper(this);
         id = getIntent().getIntExtra("id", -1); // id enviado pela lista
 
+        findViewById(R.id.novaRevisao).setOnClickListener(v -> {
+            Intent intent = new Intent(this, RevisaoActivity.class);
+            intent.putExtra("id", id);
+            startActivity(intent);
+        });
+
         findViewById(R.id.historico).setOnClickListener(v -> {
             Intent intent = new Intent(this, HistoricoActivity.class);
             intent.putExtra("id", id);
@@ -51,6 +57,8 @@ public class DetalheActivity extends AppCompatActivity {
                         })
                         .show());
     }
+
+
 
     // Corre também quando se volta da edição, por isso os dados ficam atualizados
     @Override

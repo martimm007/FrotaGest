@@ -38,6 +38,10 @@
         <activity
             android:name=".RegistoActivity"
             android:exported="false" />
+        <activity
+            android:name=".RevisaoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
